@@ -7,7 +7,7 @@ echo "🔧 Fixing pnpm permission issue by using npm..."
 # Remove pnpm lock file if exists
 if [ -f "pnpm-lock.yaml" ]; then
     echo "📝 Removing pnpm-lock.yaml..."
-    rm -f pnmp-lock.yaml
+    rm -f pnpm-lock.yaml
 fi
 
 # Install dependencies with npm

@@ -21,6 +21,33 @@ async function main() {
     });
 
     console.log('✅ Created admin user:', admin.email);
+
+    // Create sample tasks for admin user
+    const task1 = await prisma.task.upsert({
+        where: { id: 'sample-task-1' },
+        update: {},
+        create: {
+            id: 'sample-task-1',
+            title: 'Complete project documentation',
+            description: 'Write comprehensive documentation for the new task management feature',
+            completed: false,
+            userId: admin.id
+        }
+    });
+
+    const task2 = await prisma.task.upsert({
+        where: { id: 'sample-task-2' },
+        update: {},
+        create: {
+            id: 'sample-task-2',
+            title: 'Review pull requests',
+            description: 'Review and merge pending pull requests from team members',
+            completed: true,
+            userId: admin.id
+        }
+    });
+
+    console.log('✅ Created sample tasks:', task1.title, ',', task2.title);
 }
 
 main()

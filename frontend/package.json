@@ -4,6 +4,12 @@
     "version": "1.0.0",
     "type": "module",
     "packageManager": "npm@10.0.0",
+    "preferGlobal": false,
+    "engines": {
+        "npm": ">=8.0.0",
+        "node": ">=18.0.0",
+        "pnpm": "PLEASE USE NPM INSTEAD - pnpm has permission issues"
+    },
     "scripts": {
         "dev": "vite",
         "build": "tsc -b && vite build",

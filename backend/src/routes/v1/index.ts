@@ -3,6 +3,7 @@ import authRoute from './auth.route.ts';
 import docsRoute from './docs.route.ts';
 import mcpRoute from './mcp.route.ts';
 import userRoute from './user.route.ts';
+import taskRoute from './task.route.ts';
 import express from 'express';
 
 const router = express.Router();
@@ -15,6 +16,10 @@ const defaultRoutes = [
     {
         path: '/users',
         route: userRoute
+    },
+    {
+        path: '/tasks',
+        route: taskRoute
     },
     {
         path: '/mcp',
