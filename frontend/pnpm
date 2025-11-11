@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# Fallback script to use npm when pnpm is not available
+case "$1" in
+    "install")
+        npm install
+        ;;
+    "build")
+        npm run build
+        ;;
+    "eslint")
+        npm run eslint
+        ;;
+    "prettier")
+        npm run prettier
+        ;;
+    "preview")
+        npm run preview
+        ;;
+    "add")
+        shift
+        npm install "$@"
+        ;;
+    "remove")
+        shift
+        npm uninstall "$@"
+        ;;
+    *)
+        npm "$@"
+        ;;
+esac
